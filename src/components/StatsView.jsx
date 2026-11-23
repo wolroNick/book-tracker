@@ -7,6 +7,7 @@ import CountUp from './CountUp.jsx';
 import { FormIcon } from './Icons.jsx';
 import { FORMS } from '../lib/books.js';
 import YearSummary, { YearSummaryCard } from './YearSummary.jsx';
+import YearBookList from './YearBookList.jsx';
 import { hasSummary } from '../lib/yearSummary.js';
 import { extractQuotes } from '../lib/quotes.js';
 
@@ -206,6 +207,8 @@ export default function StatsView({ books, goals, setGoal, goalsSynced, onOpen }
         </div>
         <ColumnChart key={`${year}-${metric}`} data={chartData} format={formatMetric} />
       </section>
+
+      <YearBookList key={`${year}-${forma}`} books={books} year={year} forma={forma} onOpen={onOpen} />
 
       <section className="card">
         <h3>{t('chartRatings')}</h3>

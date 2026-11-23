@@ -305,4 +305,10 @@ export default {
   fillPagesInclude: 'Save the page count for “{title}”',
   fillPagesSave: { one: 'Save {n} book', other: 'Save {n} books' },
   fillPagesDone: { one: 'Page count filled in for {n} book', other: 'Page counts filled in for {n} books' },
+
+  ybTitle: 'Read in {year}',
+  ybTitleAll: 'All books read',
+  ybNoDate: 'No finish date',
+  ybMore: 'Show all ({n})',
+  ybLess: 'Collapse',
 };

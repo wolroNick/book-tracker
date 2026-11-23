@@ -322,4 +322,11 @@ export default {
   fillPagesInclude: 'Zapisz liczbę stron dla „{title}”',
   fillPagesSave: { one: 'Zapisz {n} książkę', few: 'Zapisz {n} książki', many: 'Zapisz {n} książek', other: 'Zapisz {n} książki' },
   fillPagesDone: { one: 'Uzupełniono liczbę stron w {n} książce', few: 'Uzupełniono liczbę stron w {n} książkach', many: 'Uzupełniono liczbę stron w {n} książkach', other: 'Uzupełniono liczbę stron w {n} książki' },
+
+  // Lista książek w statystykach
+  ybTitle: 'Przeczytane w {year}',
+  ybTitleAll: 'Wszystkie przeczytane',
+  ybNoDate: 'Bez daty zakończenia',
+  ybMore: 'Pokaż wszystkie ({n})',
+  ybLess: 'Zwiń listę',
 };

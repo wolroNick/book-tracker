@@ -783,3 +783,22 @@ body {
 .pages-lc { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; color: #8a4b0f; }
 .pages-lc svg { width: 13px; height: 13px; }
 .pages-input { width: 76px; flex: none; text-align: right; }
+
+/* Lista przeczytanych w statystykach */
+.yb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.yb-year { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 4px; font-size: 1.05rem; font-weight: 600; }
+.yb-year .muted { font-size: 0.8rem; font-weight: 400; font-family: 'Inter', sans-serif; }
+.yb-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 0; border: none; border-bottom: 1px solid var(--border); background: none; text-align: left; cursor: pointer; }
+.yb-list li:last-child .yb-row { border-bottom: none; }
+.yb-row:hover .yb-title { color: var(--accent); }
+.yb-cover { width: 36px; flex: none; border-radius: 2px 4px 4px 2px; }
+.yb-cover.cover-placeholder { padding: 2px; }
+.yb-cover .cover-placeholder-title { font-size: 0.4rem; -webkit-line-clamp: 3; word-break: break-word; }
+.yb-cover .cover-placeholder-author { display: none; }
+.yb-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.yb-title { font-weight: 600; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yb-author { font-size: 0.8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yb-side { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; }
+.yb-rating { font-size: 0.82rem; font-weight: 600; color: #a16a06; }
+.yb-date { font-size: 0.78rem; color: var(--muted); }
+.yb-more { align-self: center; }
