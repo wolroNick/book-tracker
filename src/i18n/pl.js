@@ -332,4 +332,10 @@ export default {
 
   dataToolsTitle: 'Uzupełnij dane',
   dataToolsHint: 'Brakujące okładki, liczba stron czy forma sprawiają, że statystyki są niepełne. Tu uzupełnisz je dla wielu książek naraz.',
+
+  quoteEdit: 'Edytuj cytat',
+  quoteDelete: 'Usuń cytat',
+  quoteDeleteConfirm: 'Usunąć ten cytat? Zniknie też z notatek w arkuszu.',
+  notesEditTitle: 'Edytuj notatki',
+  notesAdd: 'Dodaj notatkę',
 };

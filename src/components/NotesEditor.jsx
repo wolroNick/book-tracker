@@ -5,10 +5,10 @@ import { quoteToNotes } from '../lib/quotes.js';
 import { QuoteIcon } from './Icons.jsx';
 
 // Edytor notatek z paskiem formatowania i podglądem.
-export default function NotesEditor({ value, onChange, startWithQuote = false }) {
+export default function NotesEditor({ value, onChange, startWithQuote = false, startInEdit = false, hideQuoteButton = false }) {
   const { t } = useI18n();
   const ref = useRef(null);
-  const [mode, setMode] = useState(value ? 'preview' : 'edit');
+  const [mode, setMode] = useState(value && !startInEdit ? 'preview' : 'edit');
   const [quoteForm, setQuoteForm] = useState(startWithQuote ? { text: '', page: '' } : null); // null | { text, page }
 
   // Dopisuje cytat na końcu notatek jako linie „> …” z numerem strony.
@@ -63,9 +63,11 @@ export default function NotesEditor({ value, onChange, startWithQuote = false })
           <button type="button" className={mode === 'edit' ? 'active' : ''} onClick={() => setMode('edit')}>{t('notesEdit')}</button>
           <button type="button" className={mode === 'preview' ? 'active' : ''} onClick={() => setMode('preview')}>{t('notesPreview')}</button>
         </div>
-        <button type="button" className="btn btn-small btn-quote" onClick={() => setQuoteForm(quoteForm ? null : { text: '', page: '' })}>
-          <QuoteIcon /> {t('quoteAdd')}
-        </button>
+        {!hideQuoteButton && (
+          <button type="button" className="btn btn-small btn-quote" onClick={() => setQuoteForm(quoteForm ? null : { text: '', page: '' })}>
+            <QuoteIcon /> {t('quoteAdd')}
+          </button>
+        )}
         {mode === 'edit' && (
           <div className="fmt-tools">
             {tools.map((tool) => (

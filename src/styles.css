@@ -808,3 +808,15 @@ body {
 .data-tools-buttons { display: flex; flex-direction: column; gap: 8px; }
 .data-tools-buttons .btn { justify-content: flex-start; white-space: normal; text-align: left; }
 @media (min-width: 641px) { .data-tools-buttons { flex-direction: row; flex-wrap: wrap; } }
+
+/* Edycja pojedynczych cytatów i notatek na karcie */
+.card-mini-edit { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.card-notes-btn { display: block; width: 100%; padding: 0; border: none; background: none; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+.card-add-notes { align-self: flex-start; text-decoration: none; font-weight: 600; }
+.card-quote { width: 100%; border: 1px solid transparent; text-align: left; cursor: pointer; font: inherit; transition: border-color 0.15s; }
+.card-quote:hover, .card-quote:focus-visible { border-color: #e8cfa9; }
+.card-quote-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.card-quote-edit { display: inline-flex; align-items: center; gap: 4px; font-size: 0.78rem; font-weight: 600; color: #7a4510; opacity: 0.85; }
+.card-quote-edit svg { width: 14px; height: 14px; }
+.card-empty-actions { display: flex; flex-direction: column; gap: 8px; }
+.card-empty-notes svg { color: var(--star); }

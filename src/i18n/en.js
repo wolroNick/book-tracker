@@ -314,4 +314,10 @@ export default {
 
   dataToolsTitle: 'Fill in missing data',
   dataToolsHint: 'Missing covers, page counts or formats make the statistics incomplete. Fill them in for many books at once here.',
+
+  quoteEdit: 'Edit quote',
+  quoteDelete: 'Delete quote',
+  quoteDeleteConfirm: 'Delete this quote? It will also be removed from the notes in the sheet.',
+  notesEditTitle: 'Edit notes',
+  notesAdd: 'Add a note',
 };

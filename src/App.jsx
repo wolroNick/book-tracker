@@ -441,7 +441,6 @@ export default function App() {
           onSave={saveWithUndo}
           canReread={!scriptOutdated}
           onEdit={() => editBook(viewingBook)}
-          onAddQuote={() => editBook(viewingBook, true)}
           onClose={closeCard}
         />
       ) : null}

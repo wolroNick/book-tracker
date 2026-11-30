@@ -41,3 +41,33 @@ export function quoteToNotes(text, page) {
   if (page) lines[lines.length - 1] += ` (s. ${String(page).trim()})`;
   return lines.join('\n');
 }
+
+// Rozdziela notatki na zwykły tekst i listę cytatów (w kolejności występowania).
+export function splitNotes(notes) {
+  const textLines = [];
+  const quotes = [];
+  let lines = null;
+  const flush = () => {
+    if (lines) quotes.push(splitPage(lines.join('\n')));
+    lines = null;
+  };
+  for (const raw of String(notes || '').replace(/\r\n/g, '\n').split('\n')) {
+    const m = raw.match(/^\s*>\s?(.*)$/);
+    if (m) (lines = lines || []).push(m[1]);
+    else {
+      flush();
+      textLines.push(raw);
+    }
+  }
+  flush();
+  const text = textLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return { text, quotes: quotes.filter((q) => q.text) };
+}
+
+// Składa notatki z powrotem: najpierw tekst, potem cytaty oddzielone pustą linią.
+export function joinNotes(text, quotes) {
+  const parts = [];
+  if (text && text.trim()) parts.push(text.trim());
+  for (const q of quotes) if (q.text && q.text.trim()) parts.push(quoteToNotes(q.text, q.page));
+  return parts.join('\n\n');
+}
