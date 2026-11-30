@@ -329,4 +329,7 @@ export default {
   ybNoDate: 'Bez daty zakończenia',
   ybMore: 'Pokaż wszystkie ({n})',
   ybLess: 'Zwiń listę',
+
+  dataToolsTitle: 'Uzupełnij dane',
+  dataToolsHint: 'Brakujące okładki, liczba stron czy forma sprawiają, że statystyki są niepełne. Tu uzupełnisz je dla wielu książek naraz.',
 };

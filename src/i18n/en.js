@@ -311,4 +311,7 @@ export default {
   ybNoDate: 'No finish date',
   ybMore: 'Show all ({n})',
   ybLess: 'Collapse',
+
+  dataToolsTitle: 'Fill in missing data',
+  dataToolsHint: 'Missing covers, page counts or formats make the statistics incomplete. Fill them in for many books at once here.',
 };

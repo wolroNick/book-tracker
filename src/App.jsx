@@ -313,7 +313,33 @@ export default function App() {
             goalsSynced={syncedWithSheet}
             onOpen={openBook}
           />
-        ) : (
+        ) : null}
+
+        {tab === 'stats' && configured && (missingCovers.length > 0 || missingPages.length > 0 || (!scriptOutdated && missingForm.length > 0)) && (
+          <section className="card data-tools">
+            <h3>{t('dataToolsTitle')}</h3>
+            <p className="hint">{t('dataToolsHint')}</p>
+            <div className="data-tools-buttons">
+              {missingCovers.length > 0 && (
+                <button type="button" className="btn" onClick={() => setShowFill(true)}>
+                  <ImageIcon /> {t('fillCovers', { n: missingCovers.length })}
+                </button>
+              )}
+              {missingPages.length > 0 && (
+                <button type="button" className="btn" onClick={() => setShowPages(true)}>
+                  {t('fillPages', { n: missingPages.length })}
+                </button>
+              )}
+              {!scriptOutdated && missingForm.length > 0 && (
+                <button type="button" className="btn" onClick={setPaperForAll} disabled={bulkBusy}>
+                  {bulkBusy ? t('saving') : t('setPaper', { n: missingForm.length })}
+                </button>
+              )}
+            </div>
+          </section>
+        )}
+
+        {tab === 'books' && (
         <>
         <Toolbar
           filters={filters}
@@ -356,24 +382,6 @@ export default function App() {
             </button>
           </div>
         </div>
-        <div className="list-actions">
-          {configured && missingCovers.length > 0 && (
-            <button type="button" className="btn btn-small" onClick={() => setShowFill(true)}>
-              <ImageIcon /> {t('fillCovers', { n: missingCovers.length })}
-            </button>
-          )}
-          {configured && missingPages.length > 0 && (
-            <button type="button" className="btn btn-small" onClick={() => setShowPages(true)}>
-              {t('fillPages', { n: missingPages.length })}
-            </button>
-          )}
-          {configured && !scriptOutdated && missingForm.length > 0 && (
-            <button type="button" className="btn btn-small" onClick={setPaperForAll} disabled={bulkBusy}>
-              {bulkBusy ? t('saving') : t('setPaper', { n: missingForm.length })}
-            </button>
-          )}
-        </div>
-
         {!quickTipSeen && books.length > 0 && <p className="hint quick-tip">💡 {t('quickTip')}</p>}
 
         {books.length === 0 && syncing ? (

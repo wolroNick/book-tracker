@@ -802,3 +802,9 @@ body {
 .yb-rating { font-size: 0.82rem; font-weight: 600; color: #a16a06; }
 .yb-date { font-size: 0.78rem; color: var(--muted); }
 .yb-more { align-self: center; }
+
+/* Uzupełnianie danych (zakładka Statystyki) */
+.data-tools { margin-top: 14px; }
+.data-tools-buttons { display: flex; flex-direction: column; gap: 8px; }
+.data-tools-buttons .btn { justify-content: flex-start; white-space: normal; text-align: left; }
+@media (min-width: 641px) { .data-tools-buttons { flex-direction: row; flex-wrap: wrap; } }
