@@ -12,6 +12,8 @@ import BookForm from './components/BookForm.jsx';
 import SettingsDialog from './components/SettingsDialog.jsx';
 import FillCoversDialog from './components/FillCoversDialog.jsx';
 import FillPagesDialog from './components/FillPagesDialog.jsx';
+import DuplicatesDialog from './components/DuplicatesDialog.jsx';
+import { findDuplicateGroups } from './lib/duplicates.js';
 import StatsView from './components/StatsView.jsx';
 import QuickActions from './components/QuickActions.jsx';
 import BookCard from './components/BookCard.jsx';
@@ -135,6 +137,7 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(!configured);
   const [showFill, setShowFill] = useState(false);
   const [showPages, setShowPages] = useState(false);
+  const [showDups, setShowDups] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [showGenres, setShowGenres] = useState(false);
   const [quick, setQuick] = useState(null);
@@ -179,6 +182,8 @@ export default function App() {
   const missingCovers = useMemo(() => books.filter((b) => !b.okladka_url), [books]);
   const missingForm = useMemo(() => books.filter((b) => !b.forma), [books]);
   const missingPages = useMemo(() => books.filter((b) => !b.liczba_stron), [books]);
+  // Liczba grup powtórzeń (po zamknięciu okna liczona od nowa – uwzględnia „Zostaw”).
+  const duplicateCount = useMemo(() => findDuplicateGroups(books, load('bt.dupIgnored', [])).length, [books, showDups]); // eslint-disable-line react-hooks/exhaustive-deps
   const readingNow = useMemo(() => books.filter((b) => b.status === 'czytam'), [books]);
   // Cytaty w kolejności czytania książek (od ostatnio czytanej).
   const quotes = useMemo(() => extractQuotes(sortByReading(books)), [books]);
@@ -315,7 +320,7 @@ export default function App() {
           />
         ) : null}
 
-        {tab === 'stats' && configured && (missingCovers.length > 0 || missingPages.length > 0 || (!scriptOutdated && missingForm.length > 0)) && (
+        {tab === 'stats' && configured && (missingCovers.length > 0 || missingPages.length > 0 || duplicateCount > 0 || (!scriptOutdated && missingForm.length > 0)) && (
           <section className="card data-tools">
             <h3>{t('dataToolsTitle')}</h3>
             <p className="hint">{t('dataToolsHint')}</p>
@@ -328,6 +333,11 @@ export default function App() {
               {missingPages.length > 0 && (
                 <button type="button" className="btn" onClick={() => setShowPages(true)}>
                   {t('fillPages', { n: missingPages.length })}
+                </button>
+              )}
+              {duplicateCount > 0 && (
+                <button type="button" className="btn" onClick={() => setShowDups(true)}>
+                  {t('dupFind', { n: duplicateCount })}
                 </button>
               )}
               {!scriptOutdated && missingForm.length > 0 && (
@@ -500,6 +510,21 @@ export default function App() {
           onSave={setSettings}
           onOpenGenres={configured ? () => { setShowSettings(false); setShowGenres(true); } : null}
           onClose={() => setShowSettings(false)}
+        />
+      )}
+
+      {showDups && (
+        <DuplicatesDialog
+          books={books}
+          canLink={!scriptOutdated}
+          onLink={(g) =>
+            saveManyWithUndo(
+              g.unlinked.map((b) => ({ ...b, ponowne: g.root.id })),
+              t('dupLinked', { title: g.root.tytul, n: g.unlinked.length }),
+            )
+          }
+          onDelete={deleteWithUndo}
+          onClose={() => setShowDups(false)}
         />
       )}
 

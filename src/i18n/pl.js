@@ -338,4 +338,18 @@ export default {
   quoteDeleteConfirm: 'Usunąć ten cytat? Zniknie też z notatek w arkuszu.',
   notesEditTitle: 'Edytuj notatki',
   notesAdd: 'Dodaj notatkę',
+
+  // Powtórzenia
+  dupFind: { one: 'Znajdź powtórzenia ({n})', few: 'Znajdź powtórzenia ({n})', many: 'Znajdź powtórzenia ({n})', other: 'Znajdź powtórzenia ({n})' },
+  dupTitle: 'Powtórzone książki',
+  dupIntro: 'Te książki występują w arkuszu kilka razy (ten sam tytuł i autor). Jeśli czytałeś je ponownie, powiąż wpisy – późniejsze dostaną znaczek 🔁. Jeśli to pomyłka, usuń zbędny wpis. Gdy to różne książki o tym samym tytule, wybierz „Zostaw”.',
+  dupNone: 'Nie ma już powtórzeń do sprawdzenia.',
+  dupFirst: 'pierwsze czytanie',
+  dupNoDates: 'bez dat',
+  dupHasNotes: 'ma notatki',
+  dupLink: 'To ponowne czytanie',
+  dupIgnore: 'Zostaw – to różne książki',
+  dupDeleteConfirm: 'Usunąć wpis „{title}” ({dates})? Pozostałe wpisy zostaną.',
+  dupLinked: { one: '„{title}” – powiązano {n} ponowne czytanie', few: '„{title}” – powiązano {n} ponowne czytania', many: '„{title}” – powiązano {n} ponownych czytań', other: '„{title}” – powiązano {n} ponownego czytania' },
+  dupSameDates: 'Wpisy mają te same daty – to prawdopodobnie pomyłka. Usuń zbędny wpis.',
 };

@@ -820,3 +820,22 @@ body {
 .card-quote-edit svg { width: 14px; height: 14px; }
 .card-empty-actions { display: flex; flex-direction: column; gap: 8px; }
 .card-empty-notes svg { color: var(--star); }
+
+/* Powtórzenia */
+.dup-groups { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.dup-group { border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.dup-head { display: flex; flex-direction: column; }
+.dup-head .muted { font-size: 0.85rem; }
+.dup-entries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.dup-entry { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; background: #faf5ee; }
+.dup-cover { width: 34px; flex: none; border-radius: 2px 4px 4px 2px; }
+.dup-cover.cover-placeholder { padding: 2px; }
+.dup-cover .cover-placeholder-title { font-size: 0.4rem; -webkit-line-clamp: 3; word-break: break-word; }
+.dup-cover .cover-placeholder-author { display: none; }
+.dup-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; font-size: 0.85rem; }
+.dup-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dup-tag { font-size: 0.75rem; color: var(--muted); }
+.dup-dates { font-weight: 600; }
+.dup-info .muted { font-size: 0.78rem; }
+.dup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.dup-warn { background: #fdf0d5; color: #7a4a00; font-size: 0.85rem; }

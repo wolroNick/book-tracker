@@ -320,4 +320,17 @@ export default {
   quoteDeleteConfirm: 'Delete this quote? It will also be removed from the notes in the sheet.',
   notesEditTitle: 'Edit notes',
   notesAdd: 'Add a note',
+
+  dupFind: { one: 'Find duplicates ({n})', other: 'Find duplicates ({n})' },
+  dupTitle: 'Duplicate books',
+  dupIntro: 'These books appear in the sheet more than once (same title and author). If you read them again, link the entries – later ones get the 🔁 badge. If it is a mistake, delete the extra entry. If they are different books with the same title, choose “Keep”.',
+  dupNone: 'There are no more duplicates to review.',
+  dupFirst: 'first reading',
+  dupNoDates: 'no dates',
+  dupHasNotes: 'has notes',
+  dupLink: 'It is a re-read',
+  dupIgnore: 'Keep – different books',
+  dupDeleteConfirm: 'Delete the entry “{title}” ({dates})? The other entries stay.',
+  dupLinked: { one: '“{title}” – linked {n} re-read', other: '“{title}” – linked {n} re-reads' },
+  dupSameDates: 'The entries have the same dates – probably a mistake. Delete the extra entry.',
 };
